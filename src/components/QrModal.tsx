@@ -30,7 +30,7 @@ export function QrModal({ wallet, wallets, onClose }: QrModalProps) {
   const numberHidden = hasMaskedDigits(wallet.accountNumber);
   const qrAlt = isSample
     ? `Sample QR code for ${wallet.name}; replace it with an official code before sending money`
-    : `Official ${wallet.name} payment QR code`;
+    : `${wallet.name} payment QR code`;
 
   useModalFocus(panelRef, onClose);
 
@@ -99,7 +99,7 @@ export function QrModal({ wallet, wallets, onClose }: QrModalProps) {
           <p className="qr-modal__sub" id="qr-modal-desc">
             {isSample
               ? 'Sample code — swap in your official wallet QR in Customize.'
-              : 'Official payment QR. Double-check the name before sending.'}
+              : 'Payment QR. Double-check the name before sending.'}
           </p>
         </header>
 

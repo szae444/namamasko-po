@@ -189,6 +189,7 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
   }
 
   function handleSave() {
+    if (qrBusy || posterBusy) return;
     const incomplete = draft.wallets.find(
       (wallet) =>
         !wallet.name.trim() || !wallet.accountName.trim() || !wallet.accountNumber.trim(),
@@ -530,7 +531,7 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
             <button type="button" className="btn btn--ghost" onClick={onClose}>
               Cancel
             </button>
-            <button type="button" className="btn btn--primary" onClick={handleSave}>
+            <button type="button" className="btn btn--primary" onClick={handleSave} disabled={qrBusy || posterBusy}>
               Save changes
             </button>
           </div>

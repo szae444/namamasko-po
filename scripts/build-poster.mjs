@@ -155,7 +155,7 @@ ${ticket({ x: 426, color: COBALT, serial: 'QR 02', name: 'GoTyme Bank', qr: qrGo
 <rect x="62" y="1006" width="716" height="118" fill="${INK}"/>
 <text x="84" y="1058" font-family="'Poster Pinyon',cursive" font-size="34" fill="${OFFWHITE}">Maligayang Pasko!</text>
 <text x="84" y="1084" font-family="'Poster Archivo',sans-serif" font-size="10.5" letter-spacing="2.5" fill="${MUSTARD_LIGHT}">AT MANIGONG BAGONG TAON</text>
-<text x="522" y="1042" text-anchor="middle" font-family="'Poster Archivo',sans-serif" font-size="11" letter-spacing="1.5" fill="${OFFWHITE}">4 CAROLS · WORKS OFFLINE</text>
+<text x="522" y="1042" text-anchor="middle" font-family="'Poster Archivo',sans-serif" font-size="11" letter-spacing="1.5" fill="${OFFWHITE}">4 CAROLS · SING ALONG</text>
 <text x="522" y="1066" text-anchor="middle" font-family="'Poster Archivo',sans-serif" font-size="11" letter-spacing="1.5" fill="${OFFWHITE}">QR READY · NO ENVELOPE REQUIRED</text>
 <text x="522" y="1094" text-anchor="middle" font-family="'Poster Courier',monospace" font-size="12.5" fill="${MUSTARD}">szae444.github.io/namamasko-po</text>
 <text x="712" y="1032" text-anchor="middle" font-family="'Poster Archivo',sans-serif" font-size="10" letter-spacing="2" fill="${MUSTARD_LIGHT}">SCAN TO OPEN</text>

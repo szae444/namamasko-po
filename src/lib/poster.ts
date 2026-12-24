@@ -151,20 +151,6 @@ function drawImageContain(
   ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
 
-function sprinkleGrain(ctx: CanvasRenderingContext2D): void {
-  let seed = 42;
-  const rand = () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296;
-  };
-  for (let i = 0; i < 5000; i += 1) {
-    const x = rand() * W;
-    const y = rand() * H;
-    ctx.fillStyle = rand() > 0.5 ? 'rgba(26,25,22,0.05)' : 'rgba(255,250,235,0.06)';
-    ctx.fillRect(x, y, 1.5, 1.5);
-  }
-}
-
 async function ensurePosterFonts(): Promise<void> {
   const specs = [
     '74px "Pinyon Script"',
@@ -397,7 +383,7 @@ export async function generatePoster(
     const rw = w - 276;
     ctx.font = '800 15px "Archivo Variable", sans-serif';
     ctx.fillStyle = isSample ? CRIMSON : INK;
-    trackedText(ctx, isSample ? 'SAMPLE QR' : 'OFFICIAL QR', rx, y + 92, 'left', '2px');
+    trackedText(ctx, isSample ? 'SAMPLE QR' : 'PAYMENT QR', rx, y + 92, 'left', '2px');
 
     const tile = 168;
     const tileX = x + 20;
@@ -479,7 +465,7 @@ export async function generatePoster(
     ctx.fillText(
       isSample
         ? 'Sample code — replace it with your real QR.'
-        : 'Official payment QR — double-check the account name.',
+        : 'Payment QR — double-check the account name.',
       x + 20,
       y + 424,
     );
@@ -504,7 +490,7 @@ export async function generatePoster(
 
   ctx.fillStyle = OFFWHITE;
   ctx.font = '700 14px "Archivo Variable", sans-serif';
-  trackedText(ctx, '4 CAROLS · WORKS OFFLINE', 590, bandY + 44, 'center', '2px');
+  trackedText(ctx, '4 CAROLS · SING ALONG', 590, bandY + 44, 'center', '2px');
   trackedText(ctx, 'QR READY · NO ENVELOPE REQUIRED', 590, bandY + 78, 'center', '2px');
   ctx.fillStyle = MUSTARD;
   ctx.font = '16px "Courier Prime", monospace';
@@ -520,7 +506,7 @@ export async function generatePoster(
   drawImageContain(ctx, siteQrImg, 902, bandY + 52, 80, 80);
   ctx.imageSmoothingEnabled = true;
 
-  sprinkleGrain(ctx);
+  // Keep QR modules and their quiet zones untouched by decoration.
 
   let blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) {

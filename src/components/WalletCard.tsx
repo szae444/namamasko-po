@@ -37,7 +37,7 @@ export function WalletCard({ wallet, index, onEnlarge, onCopy }: WalletCardProps
       : maskAccount(wallet.secondaryNumber);
   const qrAlt = isSample
     ? `Sample QR code for ${wallet.name}; replace it with an official code before sending money`
-    : `Official ${wallet.name} payment QR code`;
+    : `${wallet.name} payment QR code`;
 
   return (
     <article
@@ -72,7 +72,7 @@ export function WalletCard({ wallet, index, onEnlarge, onCopy }: WalletCardProps
             )}
           </button>
           <div className="wallet-card__qr-caption">
-            <p className="wallet-card__qr-label">{isSample ? 'Sample QR' : 'Official QR'}</p>
+            <p className="wallet-card__qr-label">{isSample ? 'Sample QR' : 'Payment QR'}</p>
             <p className="wallet-card__qr-note">
               {isSample ? 'Swap in your real code via Customize.' : wallet.qrFileName || 'Official wallet QR'}
             </p>
@@ -172,7 +172,7 @@ export function WalletCard({ wallet, index, onEnlarge, onCopy }: WalletCardProps
           <SparkMark size={12} />
           {isSample
             ? 'Sample code only — replace it with your real wallet QR in Customize.'
-            : 'Official payment QR. Double-check the account name before sending.'}
+            : 'Payment QR. Double-check the account name before sending.'}
         </p>
       </div>
     </article>

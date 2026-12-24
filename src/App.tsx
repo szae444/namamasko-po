@@ -34,7 +34,7 @@ function readInitialSettings(): WalletSettings {
 }
 
 function readInitialSnow(): boolean {
-  return readSnowPreference() ?? true;
+  return readSnowPreference() ?? false;
 }
 
 export default function App() {

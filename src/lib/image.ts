@@ -49,5 +49,5 @@ export async function fileToQrDataUrl(file: File, maxSize = 720): Promise<string
   context.imageSmoothingEnabled = true;
   context.imageSmoothingQuality = 'high';
   context.drawImage(image, 0, 0, targetWidth, targetHeight);
-  return canvas.toDataURL('image/jpeg', 0.9);
+  return canvas.toDataURL('image/png');
 }
