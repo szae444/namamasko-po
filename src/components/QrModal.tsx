@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { Copy, ImageDown, X } from 'lucide-react';
 import type { WalletConfig } from '../data/wallets';
 import { copyToClipboard } from '../lib/clipboard';
-import { prepareWalletPoster, type PreparedPoster } from '../lib/poster';
+import { preparePoster, type PreparedPoster } from '../lib/poster';
 import { hasMaskedDigits, maskAccount } from '../lib/format';
 import { useModalFocus } from '../lib/useModalFocus';
 import { useQrData } from '../lib/useQrData';
@@ -12,10 +12,11 @@ import { SparkMark } from './Ornaments';
 
 type QrModalProps = {
   wallet: WalletConfig;
+  wallets: WalletConfig[];
   onClose: () => void;
 };
 
-export function QrModal({ wallet, onClose }: QrModalProps) {
+export function QrModal({ wallet, wallets, onClose }: QrModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [posterBusy, setPosterBusy] = useState(false);
@@ -45,7 +46,7 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
   async function handleDownloadPoster() {
     setPosterBusy(true);
     try {
-      setPoster(await prepareWalletPoster(wallet));
+      setPoster(await preparePoster(wallets.length > 0 ? wallets : [wallet]));
     } catch {
       setStatus('The poster could not be generated in this browser.');
     } finally {
@@ -105,7 +106,7 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
         {poster ? (
           <PosterPreviewContent
             poster={poster}
-            walletName={wallet.name}
+            altLabel="Namamasko Po! poster"
             onClose={() => setPoster(null)}
             closeLabel="Back to QR"
           />

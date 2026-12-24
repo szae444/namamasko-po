@@ -13,7 +13,7 @@ import {
   type WalletSettings,
 } from '../data/wallets';
 import { fileToQrDataUrl } from '../lib/image';
-import { prepareWalletPoster, type PreparedPoster } from '../lib/poster';
+import { preparePoster, type PreparedPoster } from '../lib/poster';
 import { useModalFocus } from '../lib/useModalFocus';
 import { useQrData } from '../lib/useQrData';
 import { PosterPreviewContent } from './PosterPreview';
@@ -127,7 +127,7 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
     setError(null);
     setNotice(null);
     try {
-      setPoster(await prepareWalletPoster(active));
+      setPoster(await preparePoster(draft.wallets));
     } catch {
       setError('The poster could not be generated in this browser.');
     } finally {
@@ -277,7 +277,7 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
             aria-labelledby={`customize-tab-${activeId}`}
           >
             {poster ? (
-              <PosterPreviewContent poster={poster} walletName={active.name} onClose={closePoster} />
+              <PosterPreviewContent poster={poster} altLabel="Namamasko Po! poster" onClose={closePoster} />
             ) : (
               <>
             <div className="drawer__preview">
@@ -420,7 +420,7 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
                 <p>
                   Upload a screenshot or export from your wallet app: PNG, JPG, or WebP, up to 12
                   MB. It is resized in your browser and never leaves this device. Once your name
-                  and QR are set here, download a poster image to share anywhere.
+                  and QR are set here, download the poster (both wallet cards) to share anywhere.
                 </p>
               </div>
               <input

@@ -76,7 +76,7 @@ export function EWalletSection({ settings, onOpenCustomize, onNotify }: EWalletS
         </div>
       </div>
 
-      {openWallet ? <QrModal wallet={openWallet} onClose={() => setOpenId(null)} /> : null}
+      {openWallet ? <QrModal wallet={openWallet} wallets={settings.wallets} onClose={() => setOpenId(null)} /> : null}
     </section>
   );
 }

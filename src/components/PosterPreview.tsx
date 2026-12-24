@@ -10,12 +10,12 @@ import { SparkMark } from './Ornaments';
 
 type PosterPreviewProps = {
   poster: PreparedPoster;
-  walletName: string;
+  altLabel: string;
   onClose: () => void;
   closeLabel?: string;
 };
 
-export function PosterPreviewContent({ poster, walletName, onClose, closeLabel = 'Done' }: PosterPreviewProps) {
+export function PosterPreviewContent({ poster, altLabel, onClose, closeLabel = 'Done' }: PosterPreviewProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -65,7 +65,7 @@ export function PosterPreviewContent({ poster, walletName, onClose, closeLabel =
       <img
         className="poster-preview__img"
         src={poster.url}
-        alt={`${walletName} aguinaldo poster preview`}
+        alt={`${altLabel} preview`}
         draggable={false}
       />
       <p className="poster-preview__hint">
