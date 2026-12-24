@@ -392,6 +392,7 @@ export function GuestbookSection() {
                           </time>
                         </header>
                         <p className="note__message">{note.message}</p>
+                        {!note.id.startsWith("seed-") && <button type="button" className="note-remove" aria-label={`Remove greeting from ${note.name}`} onClick={() => { const next = notes.filter(item => item.id !== note.id); setNotes(next); setStatus(writeJson(STORAGE_KEYS.notes, next) ? "Greeting removed." : "Removed for this visit; storage is unavailable."); }}>Remove</button>}
                         <footer className="note__by">
                           <span className="note__dash" aria-hidden="true">
                             —

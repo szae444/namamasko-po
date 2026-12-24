@@ -147,6 +147,8 @@ export function CarolsSection({ playSignal }: CarolsSectionProps) {
     };
     engine.setVolume(mutedRef.current ? 0 : volumeRef.current);
     return () => {
+      cancelRaf();
+      audioRef.current?.pause();
       engine.destroy();
       engineRef.current = null;
     };
@@ -308,7 +310,9 @@ export function CarolsSection({ playSignal }: CarolsSectionProps) {
     if (id === selectedIdRef.current) {
       return;
     }
+    const keepPlaying = isPlayingRef.current;
     haltForSwitch();
+    pendingAutoplayRef.current = keepPlaying;
     setTrackNotice(null);
     selectedIdRef.current = id;
     setSelectedId(id);
@@ -602,7 +606,7 @@ export function CarolsSection({ playSignal }: CarolsSectionProps) {
         </div>
         <div className="section-note">
           <p>
-            Four classics, knitted live in your browser with the Web Audio API. Nothing to download.
+            A little song for every doorstep. Choose a carol and follow the words.
           </p>
           <p className="hand section-note__hand">
             <SparkMark size={14} /> Upload your own recording if you have one!

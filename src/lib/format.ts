@@ -28,17 +28,6 @@ export function maskAccount(value: string): string {
   if (hasMaskedDigits(clean)) {
     return clean;
   }
-  const groups = clean.split(' ');
-  if (groups.length >= 2) {
-    return groups
-      .map((group, index) => {
-        if (index === 0 || index === groups.length - 1) {
-          return group;
-        }
-        return group.replace(/[A-Za-z0-9]/g, '•');
-      })
-      .join(' ');
-  }
   const compact = clean.replace(/[\s-]/g, '');
   if (compact.length <= 4) {
     return '••••';

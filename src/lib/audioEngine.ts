@@ -206,7 +206,7 @@ export class SynthEngine {
 
   unlock(): void {
     if (this.ctx && this.ctx.state !== 'running') {
-      void this.resumeContext();
+      void this.resumeContext().catch(() => undefined);
     }
   }
 
@@ -230,6 +230,7 @@ export class SynthEngine {
       }
       await new Promise((resolve) => window.setTimeout(resolve, 60));
     }
+    throw new Error("Audio context could not resume.");
   }
 
   seek(seconds: number): void {

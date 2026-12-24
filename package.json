@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "deploy": "tsc --noEmit && vite build --base=/namamasko-po/ && node scripts/deploy-pages.mjs"
+    "deploy": "tsc --noEmit && vite build --base=/namamasko-po/ && node scripts/deploy-pages.mjs",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -27,6 +29,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
     "typescript": "~5.9.3",
     "vite": "^8.4.5"
   }

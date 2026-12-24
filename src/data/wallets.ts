@@ -139,7 +139,7 @@ export function sanitizeWalletSettings(raw: unknown): WalletSettings | null {
       accountNumber: cleanText(match.accountNumber, fallback.accountNumber, 40),
       secondaryLabel: optionalText(match.secondaryLabel, 28),
       secondaryNumber: optionalText(match.secondaryNumber, 40),
-      note: cleanText(match.note, fallback.note, 160),
+      note: typeof match.note === 'string' ? optionalText(match.note, 160) : fallback.note,
       accent: cleanAccent(match.accent, fallback.accent),
       qrImage:
         cleanQrImage(match.qrImage) ??

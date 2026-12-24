@@ -15,6 +15,7 @@ import './styles/wallets.css';
 import './styles/guestbook.css';
 import './styles/footer.css';
 import './styles/overlays.css';
+import './styles/evening.css';
 import App from './App';
 
 const container = document.getElementById('root');
