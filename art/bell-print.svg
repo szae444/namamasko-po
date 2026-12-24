@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="Risograph-style print of two golden jingle bells tied with a crimson bow and pine sprigs on a deep pine-green disc.">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.55 0" />
+    </filter>
+    <clipPath id="disc">
+      <circle cx="320" cy="324" r="258" />
+    </clipPath>
+  </defs>
+
+  <rect width="640" height="640" fill="#f5f0e1" />
+
+  <circle cx="320" cy="324" r="258" fill="#154e37" />
+
+  <g clip-path="url(#disc)">
+    <circle cx="320" cy="324" r="240" fill="none" stroke="#e5a93b" stroke-width="2" opacity="0.3" />
+
+    <g fill="#fbf8f1">
+      <circle cx="148" cy="132" r="2.6" opacity="0.9" />
+      <circle cx="206" cy="98" r="1.8" opacity="0.7" />
+      <circle cx="262" cy="126" r="2.2" opacity="0.55" />
+      <circle cx="336" cy="100" r="2.8" opacity="0.85" />
+      <circle cx="398" cy="128" r="1.9" opacity="0.6" />
+      <circle cx="468" cy="116" r="2.6" opacity="0.9" />
+      <circle cx="512" cy="162" r="2" opacity="0.6" />
+      <circle cx="118" cy="196" r="2" opacity="0.6" />
+      <circle cx="82" cy="268" r="2.6" opacity="0.75" />
+      <circle cx="546" cy="242" r="2.4" opacity="0.7" />
+      <circle cx="508" cy="336" r="1.9" opacity="0.5" />
+      <circle cx="128" cy="360" r="1.8" opacity="0.45" />
+    </g>
+
+    <g>
+      <path d="M0 -19 Q2 -2 19 0 Q2 2 0 19 Q-2 2 -19 0 Q-2 -2 0 -19 Z" fill="#f7d289" transform="translate(172 188) rotate(10)" />
+      <path d="M0 -15 Q1.6 -1.6 15 0 Q1.6 1.6 0 15 Q-1.6 1.6 -15 0 Q-1.6 -1.6 0 -15 Z" fill="#fbf8f1" opacity="0.88" transform="translate(478 214) rotate(-8)" />
+      <path d="M0 -11 Q1.2 -1.2 11 0 Q1.2 1.2 0 11 Q-1.2 1.2 -11 0 Q-1.2 -1.2 0 -11 Z" fill="#e5a93b" transform="translate(452 96)" />
+      <path d="M0 -11 Q1.2 -1.2 11 0 Q1.2 1.2 0 11 Q-1.2 1.2 -11 0 Q-1.2 -1.2 0 -11 Z" fill="#e5a93b" opacity="0.8" transform="translate(230 148) rotate(-14)" />
+      <circle cx="106" cy="160" r="3" fill="#fbf8f1" opacity="0.7" />
+      <circle cx="536" cy="122" r="3" fill="#fbf8f1" opacity="0.7" />
+    </g>
+
+    <path d="M62 494 C 140 452 222 470 320 484 C 418 496 500 458 578 466 L 578 592 L 62 592 Z" fill="#26785a" />
+    <g fill="#fbf8f1" opacity="0.55">
+      <circle cx="126" cy="500" r="2.4" />
+      <circle cx="196" cy="486" r="1.8" />
+      <circle cx="470" cy="494" r="2.2" />
+      <circle cx="530" cy="478" r="1.8" />
+      <circle cx="320" cy="512" r="2" />
+    </g>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M306 226 C 272 200 232 172 182 150" stroke="#7fb896" stroke-width="6" />
+    <path d="M334 226 C 368 200 408 172 458 150" stroke="#7fb896" stroke-width="6" />
+    <g stroke="#5da37f" stroke-width="5">
+      <path d="M286 211 L 262 196" />
+      <path d="M286 211 L 272 184" />
+      <path d="M270 200 L 246 185" />
+      <path d="M270 200 L 255 172" />
+      <path d="M256 189 L 231 176" />
+      <path d="M256 189 L 239 161" />
+      <path d="M240 178 L 214 167" />
+      <path d="M240 178 L 222 149" />
+      <path d="M222 166 L 196 158" />
+      <path d="M222 166 L 204 137" />
+      <path d="M204 156 L 179 151" />
+      <path d="M204 156 L 186 127" />
+      <path d="M188 150 L 166 140" />
+      <path d="M188 150 L 172 124" />
+    </g>
+    <g stroke="#5da37f" stroke-width="5">
+      <path d="M354 211 L 378 196" />
+      <path d="M354 211 L 368 184" />
+      <path d="M370 200 L 394 185" />
+      <path d="M370 200 L 385 172" />
+      <path d="M384 189 L 409 176" />
+      <path d="M384 189 L 401 161" />
+      <path d="M400 178 L 426 167" />
+      <path d="M400 178 L 418 149" />
+      <path d="M418 166 L 444 158" />
+      <path d="M418 166 L 436 137" />
+      <path d="M436 156 L 461 151" />
+      <path d="M436 156 L 454 127" />
+      <path d="M452 150 L 474 140" />
+      <path d="M452 150 L 468 124" />
+    </g>
+  </g>
+
+  <g stroke="#1a1916" stroke-width="4.5" stroke-linejoin="round">
+    <circle cx="212" cy="158" r="9.5" fill="#d93025" />
+    <circle cx="240" cy="133" r="8" fill="#d93025" />
+    <circle cx="428" cy="158" r="9.5" fill="#d93025" />
+    <circle cx="400" cy="133" r="8" fill="#d93025" />
+  </g>
+  <g fill="#fbf8f1" opacity="0.6">
+    <circle cx="209" cy="155" r="2.3" />
+    <circle cx="237.5" cy="130.5" r="2" />
+    <circle cx="425" cy="155" r="2.3" />
+    <circle cx="397.5" cy="130.5" r="2" />
+  </g>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M312 226 L 250 288" stroke="#1a1916" stroke-width="18" />
+    <path d="M328 226 L 394 262" stroke="#1a1916" stroke-width="18" />
+    <path d="M312 226 L 250 288" stroke="#d93025" stroke-width="10" />
+    <path d="M328 226 L 394 262" stroke="#d93025" stroke-width="10" />
+  </g>
+
+  <g>
+    <circle cx="248" cy="288" r="11" fill="#e5a93b" stroke="#1a1916" stroke-width="6" />
+    <circle cx="248" cy="288" r="3.6" fill="#1a1916" />
+    <circle cx="248" cy="390" r="84" fill="#e5a93b" />
+    <path d="M166 408 C 180 456 236 482 290 468 C 322 460 342 436 346 408 C 322 446 286 458 248 452 C 210 446 184 430 166 408 Z" fill="#eb7a34" opacity="0.9" />
+    <ellipse cx="217" cy="352" rx="27" ry="16" fill="#f7d289" opacity="0.85" transform="rotate(-32 217 352)" />
+    <path d="M191 338 C 200 320 216 309 234 305" fill="none" stroke="#fbf8f1" stroke-width="5" opacity="0.6" />
+    <rect x="201" y="405" width="94" height="17" rx="8.5" fill="#1a1916" />
+    <circle cx="248" cy="413.5" r="11.5" fill="#f7d289" stroke="#1a1916" stroke-width="4.5" />
+    <circle cx="244" cy="410" r="2.6" fill="#fbf8f1" opacity="0.8" />
+    <circle cx="248" cy="390" r="84" fill="none" stroke="#1a1916" stroke-width="7" />
+  </g>
+
+  <g>
+    <circle cx="396" cy="264" r="12" fill="#e5a93b" stroke="#1a1916" stroke-width="6" />
+    <circle cx="396" cy="264" r="4" fill="#1a1916" />
+    <circle cx="396" cy="376" r="98" fill="#e5a93b" />
+    <path d="M301 392 C 315 450 386 486 450 468 C 478 460 494 440 498 404 C 476 448 436 466 396 458 C 352 450 320 426 301 392 Z" fill="#eb7a34" opacity="0.9" />
+    <ellipse cx="361" cy="332" rx="32" ry="19" fill="#f7d289" opacity="0.85" transform="rotate(-32 361 332)" />
+    <path d="M331 316 C 341 296 359 283 381 278" fill="none" stroke="#fbf8f1" stroke-width="5.5" opacity="0.6" />
+    <rect x="341" y="391" width="110" height="19" rx="9.5" fill="#1a1916" />
+    <circle cx="396" cy="400.5" r="13" fill="#f7d289" stroke="#1a1916" stroke-width="4.8" />
+    <circle cx="391.5" cy="396.5" r="2.8" fill="#fbf8f1" opacity="0.8" />
+    <circle cx="396" cy="376" r="98" fill="none" stroke="#1a1916" stroke-width="7" />
+  </g>
+
+  <g stroke="#1a1916" stroke-width="6" stroke-linejoin="round">
+    <path d="M320 212 C 300 176 256 160 238 182 C 223 201 248 228 288 228 C 302 228 314 222 320 212 Z" fill="#d93025" />
+    <path d="M320 212 C 340 176 384 160 402 182 C 417 201 392 228 352 228 C 338 228 326 222 320 212 Z" fill="#d93025" />
+    <rect x="305" y="197" width="30" height="30" rx="9" fill="#d93025" />
+  </g>
+  <g fill="none" stroke="#a51f1e" stroke-width="4.5" stroke-linecap="round">
+    <path d="M312 212 C 296 196 274 186 253 189" />
+    <path d="M328 212 C 344 196 366 186 387 189" />
+  </g>
+  <g fill="none" stroke="#fbf8f1" stroke-width="3" stroke-linecap="round" opacity="0.45">
+    <path d="M249 192 C 262 182 279 181 292 188" />
+    <path d="M391 192 C 378 182 361 181 348 188" />
+  </g>
+
+  <g fill="#2b4ee0">
+    <path d="M0 -19 Q2 -2 19 0 Q2 2 0 19 Q-2 2 -19 0 Q-2 -2 0 -19 Z" transform="translate(74 92) rotate(12)" />
+  </g>
+  <g fill="#d93025">
+    <path d="M0 -15 Q1.6 -1.6 15 0 Q1.6 1.6 0 15 Q-1.6 1.6 -15 0 Q-1.6 -1.6 0 -15 Z" transform="translate(572 86) rotate(-10)" />
+  </g>
+  <g fill="#e5a93b" stroke="#1a1916" stroke-width="3.5">
+    <circle cx="62" cy="566" r="6" />
+    <circle cx="588" cy="332" r="5" />
+  </g>
+  <g fill="#5da37f">
+    <circle cx="96" cy="46" r="4" />
+    <circle cx="596" cy="572" r="4.5" />
+  </g>
+
+  <rect x="16" y="16" width="608" height="608" fill="none" stroke="#1a1916" stroke-width="2.5" opacity="0.14" />
+  <rect width="640" height="640" filter="url(#grain)" opacity="0.48" style="mix-blend-mode: multiply" />
+</svg>
