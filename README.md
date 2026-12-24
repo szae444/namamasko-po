@@ -63,6 +63,15 @@ branch (with `public/.nojekyll` so asset paths stay intact). Push source changes
 as usual, then run `npm run deploy` whenever the hosted build needs a refresh. Local `npm run build`
 and `npm run preview` stay at the root path.
 
+## Poster
+
+An A2 print poster lives in `public/poster/`: `namamasko-po-poster.svg` (self-contained — fonts,
+risograph prints, and QR codes embedded as data URIs), `namamasko-po-poster.png` (1680×2376, for
+sharing), and `namamasko-po-poster.pdf` (420×594 mm, the print master). It carries the official
+GCash and GoTyme QRs plus a “scan to open” QR for the site URL. Regenerate the SVG with
+`node scripts/build-poster.mjs`, then render the PNG/PDF from it in a browser (print to PDF at A2,
+or screenshot at 1680×2376). The poster is also copied into the hosted build under `/poster/`.
+
 ## Privacy & storage
 
 Everything stays in `localStorage` under the `namamasko.v1.*` keys:
