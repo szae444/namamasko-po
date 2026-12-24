@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+
+  --moss: oklch(0.566 0.102 120.5);
+  --moss-deep: oklch(0.453 0.085 121.1);
+  --parchment: oklch(0.955 0.021 91.6);
+  --offwhite: oklch(0.98 0.01 87.5);
+  --paper-deep: oklch(0.914 0.028 88.8);
+  --ink: oklch(0.213 0.006 91.6);
+  --ink-soft: oklch(0.398 0.014 89.8);
+  --rose: oklch(0.733 0.112 0.4);
+  --rose-deep: oklch(0.642 0.124 1.7);
+  --sky: oklch(0.841 0.037 245.7);
+  --sky-deep: oklch(0.749 0.059 245.4);
+  --cobalt: oklch(0.5 0.224 266.8);
+  --olive: oklch(0.542 0.108 117.1);
+  --crimson: oklch(0.578 0.206 29);
+  --mustard: oklch(0.773 0.14 78.6);
+  --tangerine: oklch(0.697 0.161 48.9);
+  --pine: oklch(0.534 0.101 163);
+  --white: oklch(1 0 89.9);
+  --paper-shadow: oklch(0.34 0.03 85 / 0.22);
+
+  --font-script: 'Pinyon Script', 'Brush Script MT', 'Segoe Script', cursive;
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Archivo Variable', 'Archivo', 'Franklin Gothic Medium', 'Arial Narrow', sans-serif;
+  --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
+  --font-hand: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 0.95rem + 0.3vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --text-4xl: clamp(2.75rem, 1.6rem + 4.6vw, 5rem);
+  --script: clamp(2.1rem, 0.9rem + 3.4vw, 4.1rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
+  --space-11: 5rem;
+  --space-12: 8rem;
+
+  --page-max: 1400px;
+  --content-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --container-max: calc(var(--content-max) + 2 * var(--gutter));
+  --section-pad: clamp(4.5rem, 8vw, 7.5rem);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-hard-sm: 2px 2px 0 var(--ink);
+  --shadow-hard: 3px 3px 0 var(--ink);
+  --shadow-hard-lg: 4px 4px 0 var(--ink);
+  --shadow-lift: 0 16px 30px -20px var(--paper-shadow);
+  --shadow-lift-lg: 0 26px 46px -24px oklch(0.34 0.03 85 / 0.34);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
