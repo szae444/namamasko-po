@@ -320,22 +320,52 @@ export async function generateWalletPoster(wallet: WalletConfig): Promise<{ blob
 
   sprinkleGrain(ctx);
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  let blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
   if (!blob) {
-    throw new Error('The poster image could not be created in this browser.');
+    const dataUrl = canvas.toDataURL('image/png');
+    blob = await (await fetch(dataUrl)).blob();
   }
   return { blob, isSample };
 }
 
-export async function downloadWalletPoster(wallet: WalletConfig): Promise<boolean> {
+export type PreparedPoster = {
+  file: File;
+  url: string;
+  isSample: boolean;
+};
+
+export async function prepareWalletPoster(wallet: WalletConfig): Promise<PreparedPoster> {
   const { blob, isSample } = await generateWalletPoster(wallet);
-  const url = URL.createObjectURL(blob);
+  const file = new File([blob], `namamasko-poster-${wallet.id}.png`, { type: 'image/png' });
+  return { file, url: URL.createObjectURL(blob), isSample };
+}
+
+export function triggerPosterDownload(url: string, filename: string): void {
   const link = document.createElement('a');
   link.href = url;
-  link.download = `namamasko-poster-${wallet.id}.png`;
+  link.download = filename;
   document.body.appendChild(link);
   link.click();
   link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-  return isSample;
+}
+
+export function canSharePosterFile(file: File): boolean {
+  return (
+    typeof navigator !== 'undefined' &&
+    typeof navigator.share === 'function' &&
+    typeof navigator.canShare === 'function' &&
+    navigator.canShare({ files: [file] })
+  );
+}
+
+export async function sharePosterFile(file: File): Promise<'shared' | 'cancelled' | 'unsupported'> {
+  if (!canSharePosterFile(file)) {
+    return 'unsupported';
+  }
+  try {
+    await navigator.share({ files: [file], title: 'Namamasko Po! poster' });
+    return 'shared';
+  } catch (error) {
+    return error instanceof DOMException && error.name === 'AbortError' ? 'cancelled' : 'unsupported';
+  }
 }

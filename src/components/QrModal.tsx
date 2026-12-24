@@ -1,12 +1,13 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Copy, ImageDown, X } from 'lucide-react';
 import type { WalletConfig } from '../data/wallets';
 import { copyToClipboard } from '../lib/clipboard';
-import { downloadWalletPoster } from '../lib/poster';
+import { prepareWalletPoster, type PreparedPoster } from '../lib/poster';
 import { hasMaskedDigits, maskAccount } from '../lib/format';
 import { useModalFocus } from '../lib/useModalFocus';
 import { useQrData } from '../lib/useQrData';
+import { PosterPreviewContent } from './PosterPreview';
 import { SparkMark } from './Ornaments';
 
 type QrModalProps = {
@@ -18,6 +19,7 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [posterBusy, setPosterBusy] = useState(false);
+  const [poster, setPoster] = useState<PreparedPoster | null>(null);
   const [status, setStatus] = useState('');
   const { dataUrl, error, loading } = useQrData(wallet, 720);
   const isSample = !wallet.qrImage;
@@ -31,15 +33,19 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
 
   useModalFocus(panelRef, onClose);
 
+  const posterUrl = poster?.url;
+  useEffect(() => {
+    return () => {
+      if (posterUrl) {
+        URL.revokeObjectURL(posterUrl);
+      }
+    };
+  }, [posterUrl]);
+
   async function handleDownloadPoster() {
     setPosterBusy(true);
     try {
-      const sample = await downloadWalletPoster(wallet);
-      setStatus(
-        sample
-          ? 'Sample poster saved. Swap in your official QR in Customize to make it payable.'
-          : 'Poster saved as an image. Share it anywhere.',
-      );
+      setPoster(await prepareWalletPoster(wallet));
     } catch {
       setStatus('The poster could not be generated in this browser.');
     } finally {
@@ -96,6 +102,15 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
           </p>
         </header>
 
+        {poster ? (
+          <PosterPreviewContent
+            poster={poster}
+            walletName={wallet.name}
+            onClose={() => setPoster(null)}
+            closeLabel="Back to QR"
+          />
+        ) : (
+          <>
         <div className="qr-modal__tile">
           {dataUrl ? (
             <img src={dataUrl} alt={qrAlt} width={720} height={720} decoding="async" />
@@ -177,6 +192,8 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
           {status}
         </p>
         {wallet.note ? <p className="qr-modal__note">“{wallet.note}”</p> : null}
+          </>
+        )}
       </div>
     </div>,
     document.body,

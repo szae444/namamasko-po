@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Download, ImageDown, ImageUp, RotateCcw, Trash2, Upload, X } from 'lucide-react';
 import {
@@ -13,9 +13,10 @@ import {
   type WalletSettings,
 } from '../data/wallets';
 import { fileToQrDataUrl } from '../lib/image';
-import { downloadWalletPoster } from '../lib/poster';
+import { prepareWalletPoster, type PreparedPoster } from '../lib/poster';
 import { useModalFocus } from '../lib/useModalFocus';
 import { useQrData } from '../lib/useQrData';
+import { PosterPreviewContent } from './PosterPreview';
 import { SparkMark } from './Ornaments';
 
 const ACCENT_LABELS: Record<WalletAccent, string> = {
@@ -47,12 +48,22 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
   const [notice, setNotice] = useState<string | null>(null);
   const [qrBusy, setQrBusy] = useState(false);
   const [posterBusy, setPosterBusy] = useState(false);
+  const [poster, setPoster] = useState<PreparedPoster | null>(null);
 
   const active = draft.wallets.find((wallet) => wallet.id === activeId) ?? draft.wallets[0];
   const { dataUrl: previewUrl, error: previewError, loading: previewLoading } = useQrData(active, 480);
   const numberLabel = active.id === 'gcash' ? 'GCash number' : 'Account number';
 
   useModalFocus(panelRef, onClose);
+
+  const posterUrl = poster?.url;
+  useEffect(() => {
+    return () => {
+      if (posterUrl) {
+        URL.revokeObjectURL(posterUrl);
+      }
+    };
+  }, [posterUrl]);
 
   function updateActive(patch: Partial<WalletConfig>) {
     setError(null);
@@ -67,6 +78,7 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
   function changeTab(id: WalletId) {
     setActiveId(id);
     setError(null);
+    setPoster(null);
   }
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
@@ -113,18 +125,18 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
   async function handleDownloadPoster() {
     setPosterBusy(true);
     setError(null);
+    setNotice(null);
     try {
-      const isSample = await downloadWalletPoster(active);
-      setNotice(
-        isSample
-          ? 'Sample poster saved. Add your official QR image above to make the poster payable.'
-          : `Poster saved as namamasko-poster-${active.id}.png. It uses the name and QR in this draft.`,
-      );
+      setPoster(await prepareWalletPoster(active));
     } catch {
       setError('The poster could not be generated in this browser.');
     } finally {
       setPosterBusy(false);
     }
+  }
+
+  function closePoster() {
+    setPoster(null);
   }
 
   function handleRemoveQr() {
@@ -264,6 +276,10 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
             role="tabpanel"
             aria-labelledby={`customize-tab-${activeId}`}
           >
+            {poster ? (
+              <PosterPreviewContent poster={poster} walletName={active.name} onClose={closePoster} />
+            ) : (
+              <>
             <div className="drawer__preview">
               <div className="qr-tile qr-tile--preview">
                 {previewUrl ? (
@@ -503,6 +519,8 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
                 <SparkMark size={12} /> {notice}
               </p>
             ) : null}
+              </>
+            )}
           </div>
         </div>
 
