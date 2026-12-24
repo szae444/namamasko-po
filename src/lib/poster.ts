@@ -8,8 +8,8 @@ import {
 import { assetUrl } from './assets';
 import { maskAccount } from './format';
 
-const W = 1680;
-const H = 2376;
+const W = 1080;
+const H = 1350;
 
 const INK = '#1a1916';
 const PAPER = '#f5f0e1';
@@ -157,31 +157,30 @@ function sprinkleGrain(ctx: CanvasRenderingContext2D): void {
     seed = (seed * 1664525 + 1013904223) % 4294967296;
     return seed / 4294967296;
   };
-  for (let i = 0; i < 7000; i += 1) {
+  for (let i = 0; i < 5000; i += 1) {
     const x = rand() * W;
     const y = rand() * H;
     ctx.fillStyle = rand() > 0.5 ? 'rgba(26,25,22,0.05)' : 'rgba(255,250,235,0.06)';
-    ctx.fillRect(x, y, 2, 2);
+    ctx.fillRect(x, y, 1.5, 1.5);
   }
 }
 
 async function ensurePosterFonts(): Promise<void> {
   const specs = [
-    '136px "Pinyon Script"',
-    '800 120px "Fraunces Variable"',
-    '600 88px "Fraunces Variable"',
-    'italic 600 88px "Fraunces Variable"',
-    '800 54px "Fraunces Variable"',
-    '600 40px "Fraunces Variable"',
-    '800 25px "Archivo Variable"',
-    '700 26px "Archivo Variable"',
-    '600 26px "Archivo Variable"',
-    '500 23px "Archivo Variable"',
-    '46px "Caveat Variable"',
-    '36px "Caveat Variable"',
-    '700 33px "Courier Prime"',
-    '24px "Courier Prime"',
-    '25px "Courier Prime"',
+    '74px "Pinyon Script"',
+    '800 62px "Fraunces Variable"',
+    'italic 600 46px "Fraunces Variable"',
+    'italic 400 20px "Fraunces Variable"',
+    '800 34px "Fraunces Variable"',
+    '600 20px "Fraunces Variable"',
+    '800 15px "Archivo Variable"',
+    '700 15px "Archivo Variable"',
+    '600 15px "Archivo Variable"',
+    '500 14px "Archivo Variable"',
+    '26px "Caveat Variable"',
+    '700 21px "Courier Prime"',
+    '15px "Courier Prime"',
+    '16px "Courier Prime"',
   ];
   try {
     await Promise.allSettled(specs.map((spec) => document.fonts.load(spec)));
@@ -252,120 +251,120 @@ export async function generatePoster(
   ctx.fillRect(0, 0, W, H);
 
   ctx.fillStyle = PAPER;
-  ctx.fillRect(52, 52, W - 104, H - 104);
+  ctx.fillRect(24, 24, W - 48, H - 48);
   ctx.strokeStyle = INK;
-  ctx.lineWidth = 5;
-  ctx.strokeRect(52, 52, W - 104, H - 104);
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.lineWidth = 1;
   ctx.globalAlpha = 0.25;
-  ctx.strokeRect(76, 76, W - 152, H - 152);
+  ctx.strokeRect(36, 36, W - 72, H - 72);
   ctx.globalAlpha = 1;
 
   ctx.save();
   ctx.beginPath();
-  ctx.rect(52, 52, W - 104, H - 104);
+  ctx.rect(24, 24, W - 48, H - 48);
   ctx.clip();
-  const washWarm = ctx.createRadialGradient(252, 190, 0, 252, 190, 1900);
+  const washWarm = ctx.createRadialGradient(162, 108, 0, 162, 108, 1150);
   washWarm.addColorStop(0, 'rgba(255,246,223,0.7)');
   washWarm.addColorStop(1, 'rgba(255,246,223,0)');
   ctx.fillStyle = washWarm;
-  ctx.fillRect(52, 52, W - 104, H - 104);
-  const washCool = ctx.createRadialGradient(1512, H, 0, 1512, H, 1900);
+  ctx.fillRect(24, 24, W - 48, H - 48);
+  const washCool = ctx.createRadialGradient(W - 108, H, 0, W - 108, H, 1150);
   washCool.addColorStop(0, 'rgba(143,178,209,0.16)');
   washCool.addColorStop(1, 'rgba(143,178,209,0)');
   ctx.fillStyle = washCool;
-  ctx.fillRect(52, 52, W - 104, H - 104);
+  ctx.fillRect(24, 24, W - 48, H - 48);
   ctx.restore();
 
   ctx.fillStyle = INK;
-  ctx.font = '600 22px "Archivo Variable", sans-serif';
-  trackedText(ctx, 'A FILIPINO CHRISTMAS SCRAPBOOK', 124, 176, 'left', '4px');
-  trackedText(ctx, 'EST. EVERY DECEMBER', W - 124, 176, 'right', '4px');
+  ctx.font = '600 13px "Archivo Variable", sans-serif';
+  trackedText(ctx, 'A FILIPINO CHRISTMAS SCRAPBOOK', 44, 66, 'left', '2.5px');
+  trackedText(ctx, 'EST. EVERY DECEMBER', W - 44, 66, 'right', '2.5px');
   ctx.strokeStyle = INK;
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(124, 212);
-  ctx.lineTo(W - 124, 212);
+  ctx.moveTo(44, 84);
+  ctx.lineTo(W - 44, 84);
   ctx.stroke();
 
-  drawStar(ctx, 392, 292, 22, CRIMSON);
-  drawStar(ctx, 1264, 276, 22, MUSTARD);
+  drawStar(ctx, 262, 120, 11, CRIMSON);
+  drawStar(ctx, 822, 114, 11, MUSTARD);
   ctx.fillStyle = INK;
   ctx.textAlign = 'center';
-  ctx.font = '136px "Pinyon Script", cursive';
-  ctx.fillText('Namamasko Po!', W / 2, 344);
+  ctx.font = '74px "Pinyon Script", cursive';
+  ctx.fillText('Namamasko Po!', W / 2, 146);
 
   ctx.textAlign = 'left';
-  ctx.font = '800 120px "Fraunces Variable", serif';
-  ctx.fillText('Knock, knock.', 124, 504);
-  ctx.fillText('A carol &', 124, 640);
+  ctx.font = '800 62px "Fraunces Variable", serif';
+  ctx.fillText('Knock, knock.', 44, 222);
+  ctx.fillText('A carol &', 44, 284);
   ctx.fillStyle = CRIMSON;
-  ctx.font = 'italic 600 88px "Fraunces Variable", serif';
-  ctx.fillText('a little', 132, 744);
+  ctx.font = 'italic 600 46px "Fraunces Variable", serif';
+  ctx.fillText('a little', 48, 328);
   ctx.fillStyle = INK;
-  ctx.font = '800 120px "Fraunces Variable", serif';
-  ctx.fillText('aguinaldo', 124, 864);
+  ctx.font = '800 62px "Fraunces Variable", serif';
+  ctx.fillText('aguinaldo', 44, 392);
 
   ctx.fillStyle = SOFT;
-  ctx.font = 'italic 400 40px "Fraunces Variable", serif';
-  ctx.fillText('Maligayang Pasko! Play the carols,', 124, 964);
-  ctx.fillText('sing along, and send a little', 124, 1020);
-  ctx.fillText('aguinaldo to my e-wallet —', 124, 1076);
-  ctx.fillText('no envelope required.', 124, 1132);
+  ctx.font = 'italic 400 20px "Fraunces Variable", serif';
+  ctx.fillText('Maligayang Pasko! Play the carols,', 44, 438);
+  ctx.fillText('sing along, and send a little', 44, 466);
+  ctx.fillText('aguinaldo to my e-wallet —', 44, 494);
+  ctx.fillText('no envelope required.', 44, 522);
 
   ctx.fillStyle = INK;
-  ctx.font = '46px "Caveat Variable", cursive';
-  ctx.fillText('kumanta nang mula sa puso!', 124, 1212);
+  ctx.font = '26px "Caveat Variable", cursive';
+  ctx.fillText('kumanta nang mula sa puso!', 44, 560);
 
-  rotated(ctx, 1298, 696, -2, () => {
+  rotated(ctx, 828, 337, -2, () => {
     ctx.fillStyle = INK;
-    ctx.fillRect(1048, 372, 532, 680);
+    ctx.fillRect(702, 178, 264, 330);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(1032, 356, 532, 680);
+    ctx.fillRect(696, 172, 264, 330);
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(1032, 356, 532, 680);
-    ctx.drawImage(carolersImg, 1056, 380, 484, 604);
+    ctx.lineWidth = 3;
+    ctx.strokeRect(696, 172, 264, 330);
+    ctx.drawImage(carolersImg, 708, 182, 240, 300);
     ctx.save();
-    ctx.translate(1400, 362);
+    ctx.translate(876, 180);
     ctx.rotate((-10 * Math.PI) / 180);
     ctx.globalAlpha = 0.55;
     ctx.fillStyle = MUSTARD;
-    ctx.fillRect(-100, -26, 200, 52);
+    ctx.fillRect(-55, -13, 110, 26);
     ctx.restore();
     ctx.globalAlpha = 1;
   });
 
-  rotated(ctx, 1046, 1066, -3, () => {
+  rotated(ctx, 640, 424, -3, () => {
     ctx.fillStyle = INK;
-    ctx.fillRect(916, 936, 284, 284);
-    ctx.drawImage(silentImg, 904, 924, 284, 284);
+    ctx.fillRect(584, 368, 124, 124);
+    ctx.drawImage(silentImg, 578, 362, 124, 124);
   });
 
-  rotated(ctx, 1254, 1034, 4, () => {
+  rotated(ctx, 802, 438, 4, () => {
     ctx.fillStyle = INK;
-    ctx.fillRect(1108, 888, 316, 316);
-    ctx.drawImage(bellImg, 1096, 876, 316, 316);
+    ctx.fillRect(738, 374, 140, 140);
+    ctx.drawImage(bellImg, 732, 368, 140, 140);
     ctx.save();
-    ctx.translate(1256, 868);
+    ctx.translate(802, 362);
     ctx.rotate((-14 * Math.PI) / 180);
     ctx.globalAlpha = 0.55;
     ctx.fillStyle = MUSTARD;
-    ctx.fillRect(-72, -20, 144, 40);
+    ctx.fillRect(-42, -11, 84, 22);
     ctx.restore();
     ctx.globalAlpha = 1;
   });
 
-  drawStar(ctx, 992, 400, 18, MUSTARD);
+  drawStar(ctx, 612, 168, 9, MUSTARD);
 
   ctx.fillStyle = INK;
-  ctx.font = '600 26px "Archivo Variable", sans-serif';
-  trackedText(ctx, 'E-AGUINALDO · SCAN, SEND, SALAMAT', 124, 1296, 'left', '6px');
-  trackedText(ctx, 'PASKO 2026', W - 124, 1296, 'right', '6px');
+  ctx.font = '600 15px "Archivo Variable", sans-serif';
+  trackedText(ctx, 'E-AGUINALDO · SCAN, SEND, SALAMAT', 44, 606, 'left', '3px');
+  trackedText(ctx, 'PASKO 2026', W - 44, 606, 'right', '3px');
 
   function drawTicket(wallet: WalletConfig, index: number, x: number, y: number): void {
-    const w = 704;
-    const h = 624;
+    const w = 488;
+    const h = 448;
     const accent = ACCENT_HEX[wallet.accent];
     const accentText = ACCENT_DARK_TEXT.has(wallet.accent) ? INK : OFFWHITE;
     const qrEntry = qrByIndex.get(index);
@@ -373,152 +372,152 @@ export async function generatePoster(
     const numberLabel = wallet.id === 'gcash' ? 'GCASH NUMBER' : 'ACCOUNT NUMBER';
 
     ctx.fillStyle = INK;
-    ctx.fillRect(x + 12, y + 12, w, h);
+    ctx.fillRect(x + 8, y + 8, w, h);
     ctx.fillStyle = OFFWHITE;
     ctx.fillRect(x, y, w, h);
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3;
     ctx.strokeRect(x, y, w, h);
 
     ctx.fillStyle = accent;
-    ctx.fillRect(x, y, w, 112);
+    ctx.fillRect(x, y, w, 64);
     ctx.fillStyle = accentText;
-    ctx.font = '700 20px "Archivo Variable", sans-serif';
-    trackedText(ctx, 'E-AGUINALDO', x + 32, y + 44, 'left', '5px');
+    ctx.font = '700 12px "Archivo Variable", sans-serif';
+    trackedText(ctx, 'E-AGUINALDO', x + 20, y + 26, 'left', '3px');
     ctx.textAlign = 'right';
-    ctx.font = '24px "Courier Prime", monospace';
-    ctx.fillText(`QR 0${index + 1}`, x + w - 32, y + 48);
+    ctx.font = '15px "Courier Prime", monospace';
+    ctx.fillText(`QR 0${index + 1}`, x + w - 20, y + 28);
     ctx.textAlign = 'left';
-    fitFont(ctx, wallet.name || 'Wallet', w - 190, 54, 28, (size) => {
+    fitFont(ctx, wallet.name || 'Wallet', w - 130, 34, 20, (size) => {
       ctx.font = `800 ${size}px "Fraunces Variable", serif`;
     });
-    ctx.fillText(wallet.name || 'Wallet', x + 32, y + 96);
+    ctx.fillText(wallet.name || 'Wallet', x + 20, y + 56);
 
-    const rx = x + 400;
-    const rw = w - 432;
-    ctx.font = '800 25px "Archivo Variable", sans-serif';
+    const rx = x + 256;
+    const rw = w - 276;
+    ctx.font = '800 15px "Archivo Variable", sans-serif';
     ctx.fillStyle = isSample ? CRIMSON : INK;
-    trackedText(ctx, isSample ? 'SAMPLE QR' : 'OFFICIAL QR', rx, y + 184, 'left', '3px');
+    trackedText(ctx, isSample ? 'SAMPLE QR' : 'OFFICIAL QR', rx, y + 92, 'left', '2px');
 
-    const tile = 336;
-    const tileX = x + 32;
-    const tileY = y + 144;
+    const tile = 168;
+    const tileX = x + 20;
+    const tileY = y + 80;
     ctx.fillStyle = INK;
-    ctx.fillRect(tileX + 8, tileY + 8, tile, tile);
+    ctx.fillRect(tileX + 6, tileY + 6, tile, tile);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(tileX, tileY, tile, tile);
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3;
     ctx.strokeRect(tileX, tileY, tile, tile);
     if (qrEntry) {
       ctx.imageSmoothingEnabled = false;
-      drawImageContain(ctx, qrEntry.img, tileX + 12, tileY + 12, tile - 24, tile - 24);
+      drawImageContain(ctx, qrEntry.img, tileX + 8, tileY + 8, tile - 16, tile - 16);
       ctx.imageSmoothingEnabled = true;
     }
 
     ctx.textAlign = 'left';
     ctx.fillStyle = SOFT;
-    ctx.font = '500 23px "Archivo Variable", sans-serif';
+    ctx.font = '500 14px "Archivo Variable", sans-serif';
     const fileLabel = wallet.qrFileName.trim();
     const caption =
       fileLabel && !/\.(png|jpe?g|webp)$/i.test(fileLabel) ? fileLabel : `${wallet.name} QR`;
     takeLines(ctx, caption, rw, 2).forEach((line, lineIndex) => {
-      ctx.fillText(line, rx, y + 216 + lineIndex * 36);
+      ctx.fillText(line, rx, y + 116 + lineIndex * 20);
     });
 
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 6]);
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
     ctx.beginPath();
-    ctx.moveTo(rx, y + 296);
-    ctx.lineTo(rx + rw, y + 296);
+    ctx.moveTo(rx, y + 176);
+    ctx.lineTo(rx + rw, y + 176);
     ctx.stroke();
     ctx.setLineDash([]);
 
     ctx.fillStyle = SOFT;
-    ctx.font = '600 19px "Archivo Variable", sans-serif';
-    trackedText(ctx, 'ACCOUNT NAME', rx, y + 330, 'left', '4px');
+    ctx.font = '600 12px "Archivo Variable", sans-serif';
+    trackedText(ctx, 'ACCOUNT NAME', rx, y + 200, 'left', '2px');
     ctx.fillStyle = INK;
-    fitFont(ctx, wallet.accountName || 'Account name', rw, 31, 20, (size) => {
+    fitFont(ctx, wallet.accountName || 'Account name', rw, 20, 13, (size) => {
       ctx.font = `600 ${size}px "Fraunces Variable", serif`;
     });
-    ctx.fillText(wallet.accountName || 'Account name', rx, y + 374);
+    ctx.fillText(wallet.accountName || 'Account name', rx, y + 228);
 
     ctx.fillStyle = SOFT;
-    ctx.font = '600 19px "Archivo Variable", sans-serif';
-    trackedText(ctx, numberLabel, rx, y + 420, 'left', '4px');
+    ctx.font = '600 12px "Archivo Variable", sans-serif';
+    trackedText(ctx, numberLabel, rx, y + 262, 'left', '2px');
     ctx.fillStyle = INK;
     const masked = maskAccount(wallet.accountNumber);
-    fitFont(ctx, masked, rw, 33, 17, (size) => {
+    fitFont(ctx, masked, rw, 21, 12, (size) => {
       ctx.font = `700 ${size}px "Courier Prime", monospace`;
     });
-    ctx.fillText(masked, rx, y + 462);
+    ctx.fillText(masked, rx, y + 290);
 
     const note = wallet.note.trim();
     if (note) {
       ctx.fillStyle = INK;
-      let noteSize = 36;
+      let noteSize = 26;
       let noteLines: string[] = [];
-      for (const size of [36, 32, 28]) {
+      for (const size of [26, 23, 20]) {
         noteSize = size;
         ctx.font = `${size}px "Caveat Variable", cursive`;
-        noteLines = wrapLines(ctx, note, w - 64);
+        noteLines = wrapLines(ctx, note, w - 40);
         if (noteLines.length <= 2) {
           break;
         }
       }
       if (noteLines.length > 2) {
-        noteLines = takeLines(ctx, note, w - 64, 2);
+        noteLines = takeLines(ctx, note, w - 40, 2);
       }
       noteLines.forEach((line, lineIndex) => {
-        ctx.fillText(line, x + 32, y + 524 + lineIndex * (noteSize + 8));
+        ctx.fillText(line, x + 20, y + 330 + lineIndex * (noteSize + 6));
       });
     }
 
     ctx.fillStyle = SOFT;
-    ctx.font = '500 21px "Archivo Variable", sans-serif';
+    ctx.font = '500 12.5px "Archivo Variable", sans-serif';
     ctx.fillText(
       isSample
         ? 'Sample code — replace it with your real QR.'
         : 'Official payment QR — double-check the account name.',
-      x + 32,
-      y + 600,
+      x + 20,
+      y + 424,
     );
   }
 
-  const ticketY = 1356;
+  const ticketY = 630;
   wallets.forEach((wallet, index) => {
-    const x = index === 0 ? 124 : W - 124 - 704;
+    const x = index === 0 ? 44 : W - 44 - 488;
     drawTicket(wallet, index, x, ticketY);
   });
 
-  const bandY = 2024;
+  const bandY = 1106;
   ctx.fillStyle = INK;
-  ctx.fillRect(124, bandY, W - 248, 224);
+  ctx.fillRect(44, bandY, W - 88, 170);
   ctx.fillStyle = OFFWHITE;
   ctx.textAlign = 'left';
-  ctx.font = '68px "Pinyon Script", cursive';
-  ctx.fillText('Maligayang Pasko!', 168, bandY + 96);
+  ctx.font = '44px "Pinyon Script", cursive';
+  ctx.fillText('Maligayang Pasko!', 64, bandY + 80);
   ctx.fillStyle = MUSTARD_LIGHT;
-  ctx.font = '700 21px "Archivo Variable", sans-serif';
-  trackedText(ctx, 'AT MANIGONG BAGONG TAON', 168, bandY + 152, 'left', '5px');
+  ctx.font = '700 13px "Archivo Variable", sans-serif';
+  trackedText(ctx, 'AT MANIGONG BAGONG TAON', 64, bandY + 118, 'left', '3px');
 
   ctx.fillStyle = OFFWHITE;
-  ctx.font = '700 22px "Archivo Variable", sans-serif';
-  trackedText(ctx, '4 CAROLS · WORKS OFFLINE', 1044, bandY + 60, 'center', '3px');
-  trackedText(ctx, 'QR READY · NO ENVELOPE REQUIRED', 1044, bandY + 112, 'center', '3px');
+  ctx.font = '700 14px "Archivo Variable", sans-serif';
+  trackedText(ctx, '4 CAROLS · WORKS OFFLINE', 590, bandY + 44, 'center', '2px');
+  trackedText(ctx, 'QR READY · NO ENVELOPE REQUIRED', 590, bandY + 78, 'center', '2px');
   ctx.fillStyle = MUSTARD;
-  ctx.font = '25px "Courier Prime", monospace';
+  ctx.font = '16px "Courier Prime", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText(siteDisplay, 1044, bandY + 164);
+  ctx.fillText(siteDisplay, 590, bandY + 116);
 
   ctx.fillStyle = MUSTARD_LIGHT;
-  ctx.font = '700 20px "Archivo Variable", sans-serif';
-  trackedText(ctx, 'SCAN TO OPEN', 1424, bandY + 40, 'center', '4px');
+  ctx.font = '700 13px "Archivo Variable", sans-serif';
+  trackedText(ctx, 'SCAN TO OPEN', 930, bandY + 32, 'center', '3px');
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(1348, bandY + 60, 152, 152);
+  ctx.fillRect(894, bandY + 44, 96, 96);
   ctx.imageSmoothingEnabled = false;
-  drawImageContain(ctx, siteQrImg, 1362, bandY + 74, 124, 124);
+  drawImageContain(ctx, siteQrImg, 902, bandY + 52, 80, 80);
   ctx.imageSmoothingEnabled = true;
 
   sprinkleGrain(ctx);

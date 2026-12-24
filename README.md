@@ -47,8 +47,9 @@ Requires Node 20+ (developed on Node 22) and a modern browser with the Web Audio
   app (PNG, JPG, or WebP up to 12 MB, resized in the browser) or remove one to fall back to the
   generated sample. Settings export/import as JSON (images included, so keep exports private).
 - **Your own poster** — after adding your name and QR image, **Download poster** in Customize (or
-  **Save poster** in the enlarged QR view) generates a 1680×2376 PNG poster matching the site
-  poster — both wallet cards with your names, masked numbers, notes, and QRs — and opens a preview
+  **Save poster** in the enlarged QR view) generates an Instagram-ready 1080×1350 PNG poster
+  matching the site poster design — both wallet cards with your names, masked numbers, notes, and
+  QRs — and opens a preview
   you can save via **Download PNG**, the phone share sheet (**Share / save image** → gallery),
   **Open full size**, or long-pressing the image. It uses your uploaded QRs when present; a wallet
   without an image gets a sample ticket clearly marked “Sample QR”. Everything is generated
