@@ -155,6 +155,16 @@ export function CarolsSection({ playSignal }: CarolsSectionProps) {
   }, []);
 
   useEffect(() => {
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        engineRef.current?.unlock();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', onVisibilityChange);
+  }, []);
+
+  useEffect(() => {
     return () => {
       Object.values(customTracksRef.current).forEach((track) => {
         URL.revokeObjectURL(track.url);

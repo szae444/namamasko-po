@@ -42,6 +42,9 @@ type SleighEvent = {
 type SynthEvent = BellEvent | GuitarEvent | BassEvent | PadEvent | SleighEvent;
 
 const STRUM_ACCENTS = [1, 0.5, 0.72, 0.52, 0.68, 0.5];
+const SCHEDULE_LEAD = 0.06;
+const SCHEDULE_AHEAD = 1.5;
+const SCHEDULER_TICK_MS = 100;
 
 function buildEvents(carol: Carol): SynthEvent[] {
   const events: SynthEvent[] = [];
@@ -138,7 +141,8 @@ export class SynthEngine {
   private carol: Carol | null = null;
   private offset = 0;
   private startCtxTime = 0;
-  private endTimer: number | null = null;
+  private schedulerTimer: number | null = null;
+  private nextEventIndex = 0;
   private volume = 0.72;
   private playing = false;
 
@@ -182,14 +186,12 @@ export class SynthEngine {
     if (!this.carol) {
       return;
     }
-    const ctx = this.ensureContext();
+    this.ensureContext();
     const target = clamp(offsetSeconds ?? this.offset, 0, this.carol.duration);
-    if (ctx.state !== 'running') {
-      await ctx.resume();
-    }
-    this.playing = true;
     this.offset = target;
-    this.scheduleFrom(target);
+    await this.resumeContext();
+    this.playing = true;
+    this.beginScheduling(this.offset);
   }
 
   pause(): void {
@@ -198,10 +200,35 @@ export class SynthEngine {
     }
     this.offset = this.getTime();
     this.playing = false;
-    this.clearEndTimer();
+    this.clearScheduler();
     this.stopSources();
-    if (this.ctx.state === 'running') {
-      void this.ctx.suspend().catch(() => undefined);
+  }
+
+  unlock(): void {
+    if (this.ctx && this.ctx.state !== 'running') {
+      void this.resumeContext();
+    }
+  }
+
+  private async resumeContext(): Promise<void> {
+    const ctx = this.ctx;
+    if (!ctx) {
+      return;
+    }
+    const stateNow = (): AudioContextState => ctx.state;
+    if (stateNow() === 'running') {
+      return;
+    }
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        await ctx.resume();
+      } catch {
+        // Retry below; some browsers need a fresh user gesture.
+      }
+      if (stateNow() === 'running') {
+        return;
+      }
+      await new Promise((resolve) => window.setTimeout(resolve, 60));
     }
   }
 
@@ -212,15 +239,16 @@ export class SynthEngine {
     const target = clamp(seconds, 0, this.carol.duration);
     this.offset = target;
     if (this.playing && this.ctx) {
-      this.scheduleFrom(target);
+      this.beginScheduling(target);
     }
   }
 
   stop(): void {
     this.playing = false;
-    this.clearEndTimer();
+    this.clearScheduler();
     this.stopSources();
     this.offset = 0;
+    this.nextEventIndex = 0;
   }
 
   destroy(): void {
@@ -271,68 +299,96 @@ export class SynthEngine {
     this.wet = wet;
 
     this.noise = makeNoise(ctx, 2);
+
+    const unlock = ctx.createBufferSource();
+    unlock.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+    unlock.connect(master);
+    unlock.start();
     return ctx;
   }
 
-  private scheduleFrom(offset: number): void {
+  private beginScheduling(offset: number): void {
     const ctx = this.ctx;
     if (!ctx || !this.carol) {
       return;
     }
-    this.clearEndTimer();
+    this.clearScheduler();
     this.stopSources();
-
-    const lead = 0.045;
-    const now = ctx.currentTime;
-    this.startCtxTime = now - offset;
-    const horizon = now + lead;
-
-    for (const event of this.events) {
-      if (event.time < offset - 0.02) {
-        continue;
-      }
-      const when = horizon + Math.max(0, event.time - offset);
-      switch (event.voice) {
-        case 'bell': {
-          const pan = clamp(Math.log2(noteToFreq(event.note) / 660) * 0.22, -0.3, 0.3);
-          this.playBell(when, noteToFreq(event.note), event.dur, event.gain, pan);
-          break;
-        }
-        case 'guitar':
-          this.playGuitar(when, event.chord, event.gain, event.up);
-          break;
-        case 'bass':
-          this.playBass(when, noteToFreq(event.note), event.dur, event.gain);
-          break;
-        case 'pad':
-          this.playPad(when, event.chord, event.dur, event.gain);
-          break;
-        case 'sleigh':
-          this.playSleigh(when, event.gain);
-          break;
-      }
+    this.startCtxTime = ctx.currentTime - offset;
+    this.nextEventIndex = this.events.findIndex((event) => event.time >= offset - 0.02);
+    if (this.nextEventIndex < 0) {
+      this.nextEventIndex = this.events.length;
     }
+    this.scheduleDue();
+    this.schedulerTimer = window.setInterval(() => this.scheduleDue(), SCHEDULER_TICK_MS);
+  }
 
-    if (this.playing) {
-      const remaining = Math.max(0.05, this.carol.duration - offset);
-      this.endTimer = window.setTimeout(() => {
-        this.endTimer = null;
-        if (!this.playing || !this.carol) {
-          return;
-        }
-        this.offset = this.carol.duration;
-        this.playing = false;
-        this.stopSources();
-        this.onEnded?.();
-      }, (remaining + 0.06) * 1000);
+  private clearScheduler(): void {
+    if (this.schedulerTimer !== null) {
+      window.clearInterval(this.schedulerTimer);
+      this.schedulerTimer = null;
     }
   }
 
-  private clearEndTimer(): void {
-    if (this.endTimer !== null) {
-      window.clearTimeout(this.endTimer);
-      this.endTimer = null;
+  private songTimeNow(): number {
+    if (!this.ctx) {
+      return this.offset;
     }
+    return this.ctx.currentTime - this.startCtxTime - SCHEDULE_LEAD;
+  }
+
+  private scheduleDue(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.carol || !this.playing) {
+      return;
+    }
+    const songNow = this.songTimeNow();
+    const horizon = songNow + SCHEDULE_AHEAD;
+    while (this.nextEventIndex < this.events.length) {
+      const event = this.events[this.nextEventIndex];
+      if (event.time > horizon) {
+        break;
+      }
+      const when = this.startCtxTime + SCHEDULE_LEAD + Math.max(0, event.time);
+      this.scheduleEvent(event, when);
+      this.nextEventIndex += 1;
+    }
+    if (songNow >= this.carol.duration && this.nextEventIndex >= this.events.length) {
+      this.finishPlayback();
+    }
+  }
+
+  private scheduleEvent(event: SynthEvent, when: number): void {
+    switch (event.voice) {
+      case 'bell': {
+        const pan = clamp(Math.log2(noteToFreq(event.note) / 660) * 0.22, -0.3, 0.3);
+        this.playBell(when, noteToFreq(event.note), event.dur, event.gain, pan);
+        break;
+      }
+      case 'guitar':
+        this.playGuitar(when, event.chord, event.gain, event.up);
+        break;
+      case 'bass':
+        this.playBass(when, noteToFreq(event.note), event.dur, event.gain);
+        break;
+      case 'pad':
+        this.playPad(when, event.chord, event.dur, event.gain);
+        break;
+      case 'sleigh':
+        this.playSleigh(when, event.gain);
+        break;
+    }
+  }
+
+  private finishPlayback(): void {
+    if (!this.carol) {
+      return;
+    }
+    this.clearScheduler();
+    this.playing = false;
+    this.offset = this.carol.duration;
+    this.stopSources();
+    this.onEnded?.();
   }
 
   private track(source: AudioScheduledSourceNode): void {
