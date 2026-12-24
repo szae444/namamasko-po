@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Download, ImageUp, RotateCcw, Trash2, Upload, X } from 'lucide-react';
+import { Download, ImageDown, ImageUp, RotateCcw, Trash2, Upload, X } from 'lucide-react';
 import {
   WALLET_ACCENTS,
   WALLET_IDS,
@@ -13,6 +13,7 @@ import {
   type WalletSettings,
 } from '../data/wallets';
 import { fileToQrDataUrl } from '../lib/image';
+import { downloadWalletPoster } from '../lib/poster';
 import { useModalFocus } from '../lib/useModalFocus';
 import { useQrData } from '../lib/useQrData';
 import { SparkMark } from './Ornaments';
@@ -45,6 +46,7 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [qrBusy, setQrBusy] = useState(false);
+  const [posterBusy, setPosterBusy] = useState(false);
 
   const active = draft.wallets.find((wallet) => wallet.id === activeId) ?? draft.wallets[0];
   const { dataUrl: previewUrl, error: previewError, loading: previewLoading } = useQrData(active, 480);
@@ -105,6 +107,23 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
       setError(uploadError instanceof Error ? uploadError.message : 'The image could not be prepared.');
     } finally {
       setQrBusy(false);
+    }
+  }
+
+  async function handleDownloadPoster() {
+    setPosterBusy(true);
+    setError(null);
+    try {
+      const isSample = await downloadWalletPoster(active);
+      setNotice(
+        isSample
+          ? 'Sample poster saved. Add your official QR image above to make the poster payable.'
+          : `Poster saved as namamasko-poster-${active.id}.png. It uses the name and QR in this draft.`,
+      );
+    } catch {
+      setError('The poster could not be generated in this browser.');
+    } finally {
+      setPosterBusy(false);
     }
   }
 
@@ -384,7 +403,8 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
                 <h3 id="customize-qr-heading">Official QR image</h3>
                 <p>
                   Upload a screenshot or export from your wallet app: PNG, JPG, or WebP, up to 12
-                  MB. It is resized in your browser and never leaves this device.
+                  MB. It is resized in your browser and never leaves this device. Once your name
+                  and QR are set here, download a poster image to share anywhere.
                 </p>
               </div>
               <input
@@ -411,12 +431,21 @@ export function CustomizeDrawer({ settings, onSave, onClose }: CustomizeDrawerPr
                     type="button"
                     className="btn btn--small btn--ghost"
                     onClick={handleRemoveQr}
-                    disabled={qrBusy}
+                    disabled={qrBusy || posterBusy}
                   >
                     <Trash2 size={15} strokeWidth={2.2} aria-hidden="true" />
                     Remove image
                   </button>
                 ) : null}
+                <button
+                  type="button"
+                  className="btn btn--small btn--outline"
+                  onClick={handleDownloadPoster}
+                  disabled={qrBusy || posterBusy}
+                >
+                  <ImageDown size={16} strokeWidth={2.3} aria-hidden="true" />
+                  {posterBusy ? 'Preparing poster…' : 'Download poster'}
+                </button>
               </div>
               {active.qrImage ? (
                 <p className="drawer__qr-file">

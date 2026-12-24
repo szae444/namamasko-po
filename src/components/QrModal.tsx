@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Copy, X } from 'lucide-react';
+import { Copy, ImageDown, X } from 'lucide-react';
 import type { WalletConfig } from '../data/wallets';
 import { copyToClipboard } from '../lib/clipboard';
+import { downloadWalletPoster } from '../lib/poster';
 import { hasMaskedDigits, maskAccount } from '../lib/format';
 import { useModalFocus } from '../lib/useModalFocus';
 import { useQrData } from '../lib/useQrData';
@@ -16,6 +17,7 @@ type QrModalProps = {
 export function QrModal({ wallet, onClose }: QrModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [posterBusy, setPosterBusy] = useState(false);
   const [status, setStatus] = useState('');
   const { dataUrl, error, loading } = useQrData(wallet, 720);
   const isSample = !wallet.qrImage;
@@ -28,6 +30,22 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
     : `Official ${wallet.name} payment QR code`;
 
   useModalFocus(panelRef, onClose);
+
+  async function handleDownloadPoster() {
+    setPosterBusy(true);
+    try {
+      const sample = await downloadWalletPoster(wallet);
+      setStatus(
+        sample
+          ? 'Sample poster saved. Swap in your official QR in Customize to make it payable.'
+          : 'Poster saved as an image. Share it anywhere.',
+      );
+    } catch {
+      setStatus('The poster could not be generated in this browser.');
+    } finally {
+      setPosterBusy(false);
+    }
+  }
 
   async function handleCopy() {
     const ok = await copyToClipboard(wallet.accountNumber);
@@ -141,6 +159,15 @@ export function QrModal({ wallet, onClose }: QrModalProps) {
               Copy number
             </button>
           ) : null}
+          <button
+            type="button"
+            className="btn btn--outline"
+            onClick={handleDownloadPoster}
+            disabled={posterBusy}
+          >
+            <ImageDown size={16} strokeWidth={2.3} aria-hidden="true" />
+            {posterBusy ? 'Preparing…' : 'Save poster'}
+          </button>
           <button type="button" className="btn btn--outline" onClick={onClose}>
             Close
           </button>

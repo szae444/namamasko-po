@@ -43,7 +43,7 @@ The site is a personal holiday greeting — not a store, not a payment processor
 - If no QR image is present for a wallet (or the owner removes it), the generated sample code is used and labelled as a sample; older saved settings with schema `version: 1` are migrated to schema `version: 2` clean QR paths and fall back to the bundled image when their stored image is null.
 - Enlarged QR modal: full-screen, high-contrast, phone-friendly, wallet name and number visible, Escape / backdrop / close button to dismiss.
 - Copy button: uses `navigator.clipboard` with a `document.execCommand` fallback and announces success via an `aria-live` region.
-- Customize drawer: edit each wallet's display name, account name, account number, note, accent, and QR image. Uploaded images are resized in-browser (max 720 px, PNG kept as PNG when transparent, otherwise JPEG) before being saved; removing an image falls back to the generated sample for that wallet.
+- Customize drawer: edit each wallet's display name, account name, account number, note, accent, and QR image. Uploaded images are resized in-browser (max 720 px, PNG kept as PNG when transparent, otherwise JPEG) before being saved; removing an image falls back to the generated sample for that wallet. A **Download poster** action in the drawer (and **Save poster** in the QR modal) renders a shareable PNG poster of the current wallet — name, account, masked number, note, and QR — labelled Official or Sample honestly.
 - Config persistence: versioned `localStorage` key, resilient to malformed data and quota errors. Export JSON and import JSON; restore defaults.
 - The bank card still supports an optional second account line for owners who want to show two bank numbers without cramming.
 
